@@ -11,7 +11,7 @@ Same models and token IDs as Google's SentencePiece. Several times faster. No Py
 ![Model format](https://img.shields.io/badge/model%20format-SentencePiece%20BPE-brightgreen)
 ![Platforms](https://img.shields.io/badge/tested%20on-macOS%20%7C%20Linux-lightgrey)
 
-[Quick start](#quick-start) · [Benchmarks](#benchmarks) · [Commands](#commands) · [Library](#use-it-as-a-library) · [How it works](#how-it-works) · [Known issues](#known-issues)
+[Quick start](#quick-start) · [Benchmarks](#benchmarks) · [Python vs Rust](#python-and-rust-versions-compared) · [Commands](#commands) · [Library](#use-it-as-a-library) · [How it works](#how-it-works) · [Known issues](#known-issues)
 
 </div>
 
@@ -42,6 +42,44 @@ Wall time on one Apple M5 Pro laptop (15 cores, macOS), against Python SentenceP
 | Train on 5,000,000 rows, 64,000 entries | **3.9 s** | 17.9 s | 4.6× |
 
 The figures cover BPE encoding and training only. No speedup is claimed for sampling, Hub transfers or Hugging Face evaluation. [VALIDATION.md](VALIDATION.md) records how the numbers and the identity checks were obtained.
+
+## Python and Rust versions compared
+
+The Python version is [HimalayaAI/nep-tokenizer](https://github.com/HimalayaAI/nep-tokenizer/tree/6f4c727e4eb2ff93b39ea9ad4b471838b7616731); the Rust version is this project. Both run the same eight workflows from the same YAML configs.
+
+| | Python version | Rust version |
+| --- | --- | --- |
+| **Setup** | | |
+| What you install | Python and nine packages, among them sentencepiece, datasets and transformers | One executable, built with Cargo |
+| Entry points | Eight scripts | One program with nine commands: the eight scripts plus `encode` |
+| **Engine** | | |
+| BPE trainer | Google's SentencePiece (C++), called from Python | Written in Rust in this project |
+| Encoder | Google's SentencePiece (C++) | Own encoder for standard BPE models; sentencepiece-rs for the rest |
+| Token counting for budgets | tiktoken, cl100k_base | tiktoken-rs, cl100k_base; same counts on the examples |
+| **Output** | | |
+| Vocabulary | The reference | Same pieces, scores and types |
+| Token IDs | The reference | Same on all 350,003 test rows |
+| `.model` file bytes | The reference | Can differ, because optional fields and source paths are written differently. Any SentencePiece runtime loads both. |
+| Result with different thread counts | Not measured | Same model bytes with 1, 2, 4 and 15 threads |
+| **Performance** | | |
+| Train on 5,000,000 rows, 64,000 entries | 17.9 s | **3.9 s** |
+| Peak memory for that run | 10.5 GB | **2.1 GB** |
+| Encode 50,000 rows, one thread | 1.60 s | **0.26 s** |
+| Encode 50,000 rows, all cores | 0.145 s | **0.044 s** |
+| **Coverage** | | |
+| Model types | BPE in the project configs; SentencePiece also offers Unigram, Word and Char | BPE only |
+| Normalization | Every SentencePiece rule set | `nfkc`, `nmt_nfkc` and `identity` |
+| Hub datasets | Hugging Face `datasets` library | The dataset's Parquet export only; loading scripts are not supported |
+| Hugging Face tokenizers in `eval-hf` | transformers | `tokenizer.json`, or SentencePiece files with `--use-slow` |
+| Filter patterns | Python `re` | Rust `regex` crate, which has no look-around or back-references |
+| PDF text in `notes` | PyPDF2 | pdf-extract; line wrapping can differ |
+| Row order when shuffling | `datasets` shuffle | Own deterministic generator, so the order differs |
+| Checkpoints | Own format | Own format; the two cannot be mixed |
+| Hub uploads | huggingface_hub | Own client, tested against a local test server only |
+| **Maturity** | | |
+| Track record | SentencePiece is mature and widely used | New. Checked against the fixtures in [VALIDATION.md](VALIDATION.md); Windows is untested. |
+
+The performance rows were measured with SentencePiece 0.2.3 called directly from Python, which is the library the Python scripts use to train and encode. They do not time the scripts' own sampling or evaluation code.
 
 ## Pipeline
 
