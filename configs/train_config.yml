@@ -1,0 +1,16 @@
+model_type: bpe
+vocab_sizes:
+  - 64000
+  - 100000
+  - 128000
+normalization: nfkc
+character_coverage: 0.997
+byte_fallback: true
+corpus_tag: 5b
+user_defined_symbols:
+  - "<pad>"
+  - "<bos>"
+  - "<eos>"
+filters:
+  min_chars: 20
+  min_words: 3

@@ -1,0 +1,2 @@
+- {shard_prefix: ne, weight: 0.7, sources: [examples/ne.jsonl], equal_split: true}
+- {shard_prefix: en, weight: 0.3, sources: [examples/en.jsonl], equal_split: true}

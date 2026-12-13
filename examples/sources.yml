@@ -1,0 +1,6 @@
+target_tokens: 10000
+output_path: data/demo.jsonl
+filters: {min_chars: 20, min_words: 3}
+sources:
+  - {id: examples/ne.jsonl, lang: ne, shuffle_buffer: 0, filters: {min_devanagari_ratio: 0.3}}
+  - {id: examples/en.jsonl, lang: en, shuffle_buffer: 0}

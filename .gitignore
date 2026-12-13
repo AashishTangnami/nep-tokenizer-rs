@@ -1,0 +1,10 @@
+/target/
+/data/
+/ne-5m/
+/demo/
+/tests/scale.rs
+/tests/scale.json
+/tests/scale.jsonl.zst
+/configs/train_ne_600k.yml
+.env
+*.log

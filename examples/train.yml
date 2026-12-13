@@ -1,0 +1,8 @@
+model_type: bpe
+normalization: nfkc
+vocab_sizes: [360, 400]
+character_coverage: 1.0
+byte_fallback: true
+corpus_tag: demo
+user_defined_symbols: ["<pad>", "<bos>", "<eos>"]
+filters: {min_chars: 20, min_words: 3}

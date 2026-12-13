@@ -1,0 +1,46 @@
+{
+  "nep-tokenizer-demo-400": {
+    "ne": {
+      "docs": 2,
+      "tokens": 39,
+      "words": 10,
+      "chars": 62,
+      "fertility": 3.9,
+      "token_word_ratio": 3.9,
+      "tokens_per_char": 0.6290322580645161,
+      "unk_rate": 0.0
+    },
+    "en": {
+      "docs": 2,
+      "tokens": 62,
+      "words": 16,
+      "chars": 84,
+      "fertility": 3.875,
+      "token_word_ratio": 3.875,
+      "tokens_per_char": 0.7380952380952381,
+      "unk_rate": 0.0
+    }
+  },
+  "nep-tokenizer-demo-360": {
+    "ne": {
+      "docs": 2,
+      "tokens": 53,
+      "words": 10,
+      "chars": 62,
+      "fertility": 5.3,
+      "token_word_ratio": 5.3,
+      "tokens_per_char": 0.8548387096774194,
+      "unk_rate": 0.0
+    },
+    "en": {
+      "docs": 2,
+      "tokens": 65,
+      "words": 16,
+      "chars": 84,
+      "fertility": 4.0625,
+      "token_word_ratio": 4.0625,
+      "tokens_per_char": 0.7738095238095238,
+      "unk_rate": 0.0
+    }
+  }
+}
